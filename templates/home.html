@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+
+
+    <h1>Bosh sahifa</h1>
+    <p>Saytga xush kelibsiz!</p>
+    <ul>
+        {% if not user.is_authenticated %}
+            <li><a href="/accounts/login/">Kirish</a></li>
+        {% else %}
+            <li>
+                <form method="post" action="/accounts/logout/" style="display:inline">
+                    {% csrf_token %}
+                    <button type="submit">Chiqish</button>
+                </form>
+            </li>
+        {% endif %}
+        {% if perms.products.add_product %}
+            <li><a href="/products/create/">Product qo'shish</a></li>
+        {% endif %}
+    </ul>
+
+    <h2>Mahsulotlar ro'yxati</h2>
+        <ul>
+            {% for product in products %}
+                <li>{{ product.name }} — {{ product.price }} so'm</li>
+            {% endfor %}
+        </ul>
+
+</body>
+</html>
+
+
